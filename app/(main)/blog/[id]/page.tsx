@@ -41,12 +41,20 @@ export default async function PostPage({params} : PageProps){
     const { id } = await params
     const data = await getPost(id)
 
+    const date = new Date(data[0]._createdAt);
+    const formattedDate = date.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC' 
+    });
+
     return <><div className="w-full min-h-screen">
         <div className="bg-cover w-full min-h-[20vh] lg:min-h-[40vh] bg-center" style={{backgroundImage: `url(${urlFor(data[0].cover).url()})`}}></div>
         <div className="w-full px-6 lg:px-12 py-5 lg:py-10">
             <div className="pb-5 lg:pb-10">
                 <h1 className="font-bold text-xl md:text-3xl">{data[0].title}</h1>
-                <p className="font-light text-xs md:text-sm text-gray-400">{data[0]._createdAt.split('T')[0]} </p>
+                <p className="font-light text-xs md:text-sm text-gray-400">{formattedDate} </p>
             </div>
             <div className="text-xs md:text-sm">
                 <PortableText value={data[0].content} components={myPortableTextComponents}/>

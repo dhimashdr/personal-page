@@ -10,8 +10,8 @@ import { AllBooks, AllBooksSkeleton } from "./ui/components/books";
 import { collectingGenre } from "./ui/components/books";
 import { Suspense } from "react";
 
-async function getTotalBooks(){
-    const QUERY = 'count(*[_type == "books"])'
+async function getTotalBooks(filter : string){
+    const QUERY = `count(*[_type == "books" && ${filter}])`
     const result = await client.fetch(QUERY, {}, {next: {revalidate: 60}})
 
     return result as number
@@ -43,7 +43,7 @@ export default async function Home({searchParams} : {searchParams : Promise<{
 
     const itemsPerPage = 6;
     const currentPage = Number(p) || 1;
-    const totalBooks = await getTotalBooks()
+    const totalBooks = await getTotalBooks(filter)
     const totalPages = Math.ceil(totalBooks/itemsPerPage)
     const genreArray = await collectingGenre()
     
