@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client"
 
 interface Posts{
     title: string,
+    lang: string,
     subtitle: string,
     cover: any,
     slug: any,
@@ -10,7 +11,7 @@ interface Posts{
 }
 
 async function getPosts(){
-    const QUERY = "*[_type == 'posts'] | order(_createdAt desc) {title, subtitle, cover, slug, _createdAt}"
+    const QUERY = "*[_type == 'posts'] | order(_createdAt desc) {title, lang, subtitle, cover, slug, _createdAt}"
     const result = await client.fetch(QUERY, {}, {next: {revalidate: 60}})
 
     return result as Array<Posts>

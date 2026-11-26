@@ -3,6 +3,7 @@ import Link from "next/link"
 
 interface Posts{
     title: string,
+    lang: string,
     subtitle: string,
     cover: any,
     slug: any,
@@ -23,12 +24,17 @@ export function PostCard({post} : {post : Posts}){
             <div className="absolute inset-0 bg-linear-to-r from-gray-900 from-50% to-gray-900/60 to-90%"></div>
             <div className="relative z-40">
                 <div className="grid grid-cols-2 items-center-safe">
-                <h1 className={`font-bold text-sm md:text-[1rem]`}>{post.title}</h1>
-                <p className="ml-auto text-[0.5rem] md:text-[0.65rem] font-light text-gray-400">{formattedDate}</p>
-            </div>
-            <div className="">
-                <p className={`text-[0.625rem] md:text-xs font-light text-gray-400 text-shadow-gray-900 text-shadow-lg max-w-full`}>{post.subtitle}</p>
-            </div>
+                    <h1 className={`font-bold text-sm md:text-[1rem]`}>{post.title}</h1>
+                    {/* <div className="flex gap-2 items-center">
+                        <h1 className={`font-bold text-sm md:text-[1rem]`}>{post.title}</h1>
+                        <p className="px-2 bg-gray-500/50 text-xs font-bold rounded-xs h-fit">{post.lang}</p>
+                    </div> */}
+                    <p className="ml-auto text-[0.5rem] md:text-[0.65rem] font-light text-gray-400">{formattedDate}</p>
+                </div>
+                <div className="grid grid-cols-2 items-center-safe">
+                    <p className={`text-[0.625rem] md:text-xs font-light text-gray-400 text-shadow-gray-900 text-shadow-lg max-w-full`}>{post.subtitle}</p>
+                    <p className="ml-auto px-2 bg-gray-500/50 text-xs font-bold rounded-xs h-fit">{post.lang}</p>
+                </div>
             </div>
         </Link>
 }
